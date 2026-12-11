@@ -1,0 +1,1032 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboNAARA — Enter Our World</title>
+
+<style>
+:root {
+  --black:#08080c;
+  --panel:#15151d;
+  --white:#f8f4ed;
+  --blue:#557cff;
+  --cyan:#54e5ff;
+  --pink:#ff3eae;
+  --purple:#a46bff;
+  --orange:#ff854a;
+  --yellow:#ffe45e;
+  --silver:#cbd0dc;
+  --gold:#e9bd57;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+img {max-width:100%;display:block}
+
+/* MOVING BACKGROUND OBJECTS */
+
+#particles {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.spear {
+  position:absolute;
+  width:150px;
+  height:7px;
+  border-radius:100%;
+  background:linear-gradient(90deg,#555,#fff,#8e98a8,#eee,#444);
+  box-shadow:0 0 12px #cbd0dc55;
+  transform:rotate(-35deg);
+  animation:floatSpear 13s ease-in-out infinite alternate;
+  opacity:.35;
+}
+.spear:after {
+  content:"";
+  position:absolute;
+  right:-17px;
+  top:-6px;
+  border-left:22px solid #cbd0dc;
+  border-top:9px solid transparent;
+  border-bottom:9px solid transparent;
+}
+.spear:nth-child(1){top:15%;left:5%}
+.spear:nth-child(2){top:55%;left:80%;animation-delay:-4s;transform:rotate(35deg)}
+.spear:nth-child(3){top:85%;left:35%;animation-delay:-7s;transform:rotate(-20deg)}
+.spear:nth-child(4){top:30%;left:75%;animation-delay:-2s;transform:rotate(60deg)}
+
+.chrome-ball {
+  position:absolute;
+  width:32px;height:32px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,white,#abb2c1 25%,#343944 65%,white 100%);
+  box-shadow:0 0 20px #aeb9d755;
+  animation:bob 7s ease-in-out infinite alternate;
+}
+.chrome-ball:nth-of-type(5){top:20%;left:80%}
+.chrome-ball:nth-of-type(6){top:75%;left:15%;width:18px;height:18px}
+.chrome-ball:nth-of-type(7){top:48%;left:50%;width:12px;height:12px}
+
+@keyframes floatSpear {
+  from {translate:-20px -10px;rotate:-8deg}
+  to {translate:40px 35px;rotate:12deg}
+}
+@keyframes bob {
+  from {transform:translateY(-20px) rotate(0)}
+  to {transform:translateY(30px) rotate(180deg)}
+}
+
+/* CONTENT LAYER */
+
+header,main,footer {position:relative;z-index:1}
+
+/* PORTAL INTRO */
+
+#intro {
+  position:fixed;inset:0;z-index:1000;
+  background:
+    radial-gradient(ellipse at center,#38215d 0%,#161027 40%,#050509 85%);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  transition:opacity .9s,visibility .9s;
+  overflow:hidden;
+}
+#intro.hide {opacity:0;visibility:hidden}
+.portal-ring {
+  position:absolute;
+  width:min(85vw,650px);
+  aspect-ratio:1;
+  border:2px solid #a46bff99;
+  border-radius:50%;
+  box-shadow:0 0 30px #a46bff55,inset 0 0 40px #557cff33;
+  animation:portal 8s linear infinite;
+}
+.portal-ring:before,.portal-ring:after {
+  content:"";
+  position:absolute;inset:22px;
+  border:1px dashed #54e5ff88;border-radius:50%;
+}
+.portal-ring:after {inset:55px;border-color:#ff3eae88}
+@keyframes portal {to{transform:rotate(360deg)}}
+
+.intro-content {position:relative;z-index:2;padding:25px}
+.logo-slot {
+  width:180px;height:150px;margin:0 auto 25px;
+  border:1px dashed #cbd0dc;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px;
+  background:#08080c88;
+  transform:rotate(-3deg);
+}
+.logo-slot img {width:100%;height:100%;object-fit:contain}
+.logo-slot span {font-size:11px;color:#ddd;letter-spacing:2px}
+.intro-title {
+  font-size:clamp(42px,9vw,95px);
+  font-weight:1000;letter-spacing:-5px;
+}
+.intro-title span {color:var(--pink)}
+.intro-caption {
+  color:var(--yellow);letter-spacing:5px;
+  font-size:12px;margin:18px 0 30px;
+}
+.enter-btn {
+  border:0;background:var(--yellow);color:#111;
+  padding:17px 32px;font-weight:900;
+  letter-spacing:2px;transform:rotate(-2deg);
+  box-shadow:6px 6px 0 var(--pink);
+}
+.enter-btn:hover {transform:rotate(2deg) scale(1.05)}
+
+/* NAV */
+
+header {
+  position:sticky;top:0;z-index:100;
+  background:#09090ceF;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff20;
+}
+.nav {
+  max-width:1400px;margin:auto;padding:16px 5%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.brand {font-weight:1000;font-size:22px}
+.brand span {color:var(--pink)}
+.nav-links {display:flex;gap:17px;flex-wrap:wrap}
+.nav-links a {
+  font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;color:#ddd;
+}
+.nav-links a:hover {color:var(--cyan)}
+
+/* COMMON */
+
+section {padding:95px 7%;max-width:1500px;margin:auto}
+.eyebrow {
+  color:var(--cyan);font-size:11px;
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:15px;
+}
+h2.section-title {
+  font-size:clamp(40px,7vw,78px);
+  line-height:.95;letter-spacing:-4px;
+  margin-bottom:25px;
+}
+.section-title .accent {color:var(--pink)}
+.paste {
+  color:var(--yellow);
+  border:1px dashed #ffe45e66;
+  background:#ffe45e0b;
+  padding:16px;
+  min-height:75px;
+  display:flex;align-items:center;
+  font-size:12px;letter-spacing:2px;
+  line-height:1.6;
+}
+.section-copy {
+  max-width:750px;
+  color:#c6c2cf;
+  line-height:1.8;
+}
+.divider {
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);
+  opacity:.6;
+}
+
+/* HERO */
+
+.hero {
+  min-height:85vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+.hero h1 {
+  font-size:clamp(55px,10vw,120px);
+  line-height:.85;letter-spacing:-7px;
+  font-weight:1000;
+}
+.hero h1 .pink {color:var(--pink)}
+.hero h1 .blue {color:var(--cyan)}
+.hero .paste {margin:30px 0;max-width:550px}
+.hero-photo {
+  padding:10px;background:var(--purple);
+  transform:rotate(3deg);
+  box-shadow:15px 15px 0 var(--pink);
+}
+.hero-photo .photo-slot {aspect-ratio:4/5}
+.hero-photo .photo-slot:after {content:"TEAM PHOTO";}
+
+/* PHOTO PLACEHOLDERS */
+
+.photo-slot {
+  position:relative;
+  min-height:150px;
+  background:
+    linear-gradient(135deg,#26243a,#12121a);
+  border:1px dashed #aeb7d8;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:15px;
+  overflow:hidden;
+}
+.photo-slot:after {
+  content:"PASTE PHOTO HERE";
+  color:#d8d5e4;
+  font-size:11px;letter-spacing:3px;
+  position:relative;z-index:1;
+}
+.photo-slot.tall {aspect-ratio:3/4}
+.photo-slot.wide {aspect-ratio:16/9}
+.photo-slot.square {aspect-ratio:1}
+.photo-slot.small {min-height:110px}
+
+/* ADDED: PHOTO DISPLAY */
+
+.photo-slot img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:2;
+}
+.photo-slot:has(img)::after {
+  display:none;
+}
+
+/* TEAM FLOWCHART */
+
+.team-top {
+  text-align:center;
+  margin-bottom:35px;
+}
+.team-logo-slot {
+  width:150px;height:120px;margin:0 auto 18px;
+  background:#17151f;border:2px dashed var(--yellow);
+  display:flex;align-items:center;justify-content:center;
+  padding:12px;
+}
+.team-logo-slot span {font-size:10px;color:var(--yellow);letter-spacing:2px}
+.team-logo-slot img {width:100%;height:100%;object-fit:contain}
+.team-line {
+  width:2px;height:45px;
+  background:linear-gradient(var(--pink),var(--cyan));
+  margin:auto;
+}
+.team-branch {
+  height:2px;width:85%;
+  margin:auto;
+  background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));
+}
+.team-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.member {
+  background:#17151e;
+  padding:12px;
+  border:1px solid #ffffff22;
+  position:relative;
+  transition:.25s;
+}
+.member:nth-child(2n){transform:translateY(20px) rotate(1deg)}
+.member:nth-child(3n){border-color:var(--pink)}
+.member:nth-child(4n){border-color:var(--cyan)}
+.member:hover {transform:translateY(-7px) rotate(0);background:#252033}
+.member .photo-slot {aspect-ratio:1}
+.member h3 {font-size:20px;margin:15px 0 8px;color:var(--yellow)}
+.member .role {font-size:10px;color:var(--cyan);letter-spacing:2px}
+.member .paste {margin-top:12px;min-height:60px}
+
+/* SECTION PHOTO WALLS */
+
+.photo-wall {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:35px;
+}
+.photo-wall .photo-slot:nth-child(2),
+.photo-wall .photo-slot:nth-child(5) {transform:translateY(22px) rotate(1deg)}
+.photo-wall .photo-slot:nth-child(3) {transform:rotate(-2deg)}
+.photo-wall .photo-slot:nth-child(4) {transform:rotate(2deg)}
+
+/* FUN SECTION CARDS */
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin-top:35px;
+}
+.card {
+  padding:23px;
+  background:#17151e;
+  border:1px solid #ffffff24;
+}
+.card:nth-child(odd){border-top:4px solid var(--pink)}
+.card:nth-child(even){border-top:4px solid var(--cyan)}
+.card h3 {font-size:25px;margin-bottom:15px}
+.card .photo-wall {grid-template-columns:repeat(2,1fr);gap:9px}
+.card .photo-slot {min-height:125px}
+
+/* INNOVATION */
+
+.innovation {
+  background:linear-gradient(130deg,#21132d,#12121a 65%);
+  border:2px solid var(--purple);
+  padding:clamp(25px,5vw,65px);
+  box-shadow:12px 12px 0 #ff3eae;
+}
+.innovation h2 {
+  font-size:clamp(55px,10vw,110px);
+  line-height:.9;letter-spacing:-5px;
+}
+.innovation h2 span {color:var(--yellow)}
+.innovation .photo-wall {grid-template-columns:repeat(3,1fr)}
+.innovation .photo-slot:nth-child(1) {grid-row:span 2}
+
+/* REGIONAL LEARNINGS */
+
+.learning-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin:35px 0;
+}
+.learning-card {
+  padding:25px;
+  background:#17151e;
+  border-bottom:4px solid var(--orange);
+}
+.learning-card:nth-child(2){border-color:var(--cyan)}
+.learning-card:nth-child(3){border-color:var(--pink)}
+.learning-card h3 {font-size:25px;margin-bottom:15px}
+.learning-card .paste {min-height:130px}
+
+/* QUIZ */
+
+.quiz-wrap {
+  background:#17151e;
+  border:1px solid var(--purple);
+  padding:clamp(20px,5vw,50px);
+  box-shadow:10px 10px 0 #557cff;
+}
+.progress {height:6px;background:#333;margin:22px 0}
+.progress-fill {height:100%;width:0;background:var(--pink);transition:.3s}
+.question-count {color:var(--cyan);letter-spacing:2px;font-size:12px}
+.question {font-size:clamp(24px,4vw,38px);margin:22px 0}
+.answers {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.answer {
+  padding:17px;text-align:left;
+  background:#252331;color:white;
+  border:1px solid #ffffff22;
+  line-height:1.5;
+}
+.answer:hover,.answer.selected {
+  border-color:var(--yellow);
+  background:#393044;
+}
+.quiz-controls {
+  display:flex;justify-content:space-between;
+  gap:12px;margin-top:25px;
+}
+.next-btn {
+  background:var(--yellow);color:#111;
+  border:0;padding:14px 22px;font-weight:bold;
+}
+.quiz-result {display:none;text-align:center;padding:35px 10px}
+.quiz-result h3 {font-size:42px;color:var(--pink);margin:18px}
+.quiz-result p {max-width:600px;margin:auto;line-height:1.7;color:#ccc}
+
+/* PHOTO DUMP */
+
+.dump-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:180px;
+  gap:12px;margin-top:35px;
+}
+.dump-grid .photo-slot:nth-child(5n+1){grid-row:span 2}
+.dump-grid .photo-slot:nth-child(4n+2){transform:rotate(1deg)}
+.dump-grid .photo-slot:nth-child(3n){transform:rotate(-1deg)}
+
+/* FOOTER */
+
+footer {
+  text-align:center;padding:75px 20px;
+  background:#111018;border-top:1px solid #ffffff22;
+}
+footer h2 {font-size:48px;letter-spacing:-3px}
+footer h2 span {color:var(--pink)}
+footer .paste {max-width:550px;margin:20px auto}
+footer p {color:#aaa;font-size:12px}
+
+/* ADDED: MUSIC PLAYER */
+
+.music-player {
+  max-width:420px;
+  margin:30px auto;
+  padding:20px;
+  border:1px dashed var(--purple);
+  background:#17151e;
+}
+.music-player h3 {
+  color:var(--yellow);
+  margin-bottom:15px;
+  letter-spacing:2px;
+}
+.music-player audio {
+  width:100%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .hero {grid-template-columns:1fr}
+  .hero-photo {max-width:600px}
+  .team-grid {grid-template-columns:repeat(2,1fr)}
+  .learning-grid {grid-template-columns:1fr}
+  .photo-wall {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px) {
+  section {padding:70px 6%}
+  .nav {align-items:flex-start;flex-direction:column}
+  .nav-links {gap:12px}
+  .hero h1 {letter-spacing:-3px}
+  .cards {grid-template-columns:1fr}
+  .photo-wall {grid-template-columns:1fr 1fr}
+  .team-grid {grid-template-columns:1fr 1fr;gap:10px}
+  .team-branch {width:95%}
+  .dump-grid {grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+  .answers {grid-template-columns:1fr}
+  .innovation .photo-wall {grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MOVING DECORATION -->
+<div id="particles" aria-hidden="true">
+  <div class="spear"></div><div class="spear"></div>
+  <div class="spear"></div><div class="spear"></div>
+  <div class="chrome-ball"></div><div class="chrome-ball"></div>
+  <div class="chrome-ball"></div>
+</div>
+
+<!-- ENTRANCE -->
+<div id="intro">
+  <div class="portal-ring"></div>
+  <div class="intro-content">
+    <div class="logo-slot">
+      <img src="images/logo.jpeg" alt="RoboNAARA Logo">
+    </div>
+    <div class="intro-title">ENTER THE<br><span>ROBO</span>VERSE.</div>
+    <div class="intro-caption">SEVEN MINDS · ONE UNIVERSE</div>
+    <button class="enter-btn" onclick="enterSite()">LET'S GO ↗</button>
+  </div>
+</div>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home">ROBO<span>NAARA</span> ✦</a>
+    <div class="nav-links">
+      <a href="#team">Team</a>
+      <a href="#marketing">Creative</a>
+      <a href="#outreach">Outreach</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#engineering">Build</a>
+      <a href="#social">Socials</a>
+      <a href="#innovation">NARA X</a>
+      <a href="#learning">Growth</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#gallery">Dump</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">TEAM 158 · NATIONAL ROBOTICS LEAGUE</div>
+    <h1>WELCOME TO<br><span class="pink">OUR</span><br><span class="blue">WORLD.</span></h1>
+    <div class="paste">RoboNAARA is a team of seven passionate minds united by robotics, innovation and creativity. We believe in turning ambitious ideas into real-world solutions through teamwork, experimentation and determination. From building AJAX to developing our innovation, NARA X, we're here to learn, create and make an impact.</div>
+    <a href="#team" class="enter-btn">MEET THE CHAOS ↘</a>
+  </div>
+  <div class="hero-photo">
+    <div class="photo-slot tall">
+      <img src="images/week-2.jpeg" alt="RoboNAARA Team">
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM FLOWCHART -->
+<section id="team">
+  <div class="eyebrow">THE PEOPLE BEHIND THE MADNESS</div>
+  <h2 class="section-title">MEET THE <span class="accent">CREW.</span></h2>
+  <div class="paste">Meet the seven minds behind RoboNAARA — a crew with different talents, big ideas and one shared passion for robotics. From builders and strategists to creatives and problem-solvers, everyone brings something unique to the table. Together, we're the people who turn ideas into action! ✨</div> </div>
+
+  <div class="team-top" style="margin-top:40px">
+    <div class="team-logo-slot">
+      <img src="images/logo.jpeg" alt="Team Logo">
+    </div>
+    <div style="color:var(--yellow);font-size:13px;letter-spacing:3px">
+      ROBO NAARA · TEAM 158
+    </div>
+    <div class="team-line"></div>
+    <div class="team-branch"></div>
+  </div>
+
+  <div class="team-grid">
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/rudransh.jpeg" alt="Rudransh">
+      </div>
+      <h3>RUDRANSH</h3>
+      <div class="role">THE MENACE</div>
+      <div class="paste">OUTREACH</div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/aaradhya2.jpeg" alt="Aaradhya">
+      </div>
+      <h3>AARADHYA</h3>
+      <div class="role">THE ACE</div>
+      <div class="paste">THE DRIVE STRATEGIST+MARKETTING+EDITOR
+      </div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/nivedita.jpeg" alt="Nivedita">
+      </div>
+      <h3>NIVEDITA</h3>
+      <div class="role">THE OPERATOR</div>
+      <div class="paste">INNOVATOR</div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/arnav-pande.jpeg" alt="Arnav P">
+      </div>
+      <h3>ARNAV P</h3>
+      <div class="role">THE PILOT</div>
+      <div class="paste">DRIVER+CODER+ENGINEER
+      </div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/arnav-belpande.jpeg" alt="Arnav B">
+      </div>
+      <h3>ARNAV B</h3>
+      <div class="role">THE FORGE</div>
+      <div class="paste">INNOVATION ASSISSTANT</div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/jaivardhan.jpeg" alt="Jayvardhan">
+      </div>
+      <h3>JAYVARDHAN</h3>
+      <div class="role">THE TOOL</div>
+      <div class="paste">MECHANIC</div>
+    </article>
+    <article class="member">
+      <div class="photo-slot">
+        <img src="images/photodump-4.jpeg" alt="Ishita">
+      </div>
+      <h3>ISHITA</h3>
+      <div class="role">THE VISIONARY</div>
+      <div class="paste">HUMAN PLAYER+SOCIAL MEDIA HEAD</div>
+    </article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MARKETING & DESIGN -->
+<section id="marketing">
+  <div class="eyebrow">THE CREATIVE SIDE</div>
+  <h2 class="section-title">MARKETING <span class="accent">×</span> DESIGN.</h2>
+  <div class="paste">
+
+From creating our logo and team identity to designing posts, jerseys and presentations, we make sure RoboNAARA has a look and a voice of its own.</div>
+  <div class="photo-wall">
+    <div class="photo-slot tall"><img src="images/design-1.jpeg " alt="Designing"></div>
+    <div class="photo-slot"><img src="images/week-1.jpeg" alt="Logo Design"></div>
+    <div class="photo-slot"><img src="images/design-2.jpeg" alt="Jersey Design"></div>
+    <div class="photo-slot"><img src="images/design-3.jpeg" alt="Portfolio Design"></div>
+    <div class="photo-slot wide"><img src="images/design-4.jpeg" alt="Marketing Team"></div>
+    <div class="photo-slot"><img src="images/design-5.jpeg" alt="Editing"></div>
+  </div>
+</section>
+
+<!-- OUTREACH -->
+<section id="outreach">
+  <div class="eyebrow">OUTSIDE OUR OWN LITTLE UNIVERSE</div>
+  <h2 class="section-title">COMMUNITY <span class="accent">OUTREACH.</span></h2>
+  <div class="paste">
+
+We believe robotics is not just about building machines, but also about sharing what we learn with others. Through school visits and interactions, we introduce students to robotics, encourage curiosity and inspire more young minds to explore technology.</div>
+  <div class="photo-wall">
+    <div class="photo-slot tall"><img src="images/out1.jpeg" alt="School Visit"></div>
+    <div class="photo-slot"><img src="images/out6.jpeg" alt="Outreach Presentation"></div>
+    <div class="photo-slot"><img src="images/out2.jpeg" alt="Student Interaction"></div>
+    <div class="photo-slot wide"><img src="images/out4.jpeg" alt="Students Group Photo"></div>
+    <div class="photo-slot"><img src="images/out3.jpeg" alt="NARA X Explanation"></div>
+    <div class="photo-slot"><img src="images/out5.jpeg" alt="Gift Hamper"></div>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="eyebrow">THINK FAST. PLAY SMART.</div>
+  <h2 class="section-title">THE <span class="accent">STRATEGY.</span></h2>
+  <div class="paste">
+
+From planning our moves to adapting to unexpected challenges, our strategy team works together to make sure every decision on the field counts.</div>
+  <div class="cards">
+    <div class="card">
+      <h3>THE DRIVER</h3>
+      <div class="paste">Ohhh, you mean the **Driver section description**, not the member intro! 😭
+
+**DRIVER**
+
+Precision. Control. Quick decisions. The driver is responsible for navigating AJAX through every challenge, turning strategy into action and making every movement count.</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/driver.jpeg" alt="Driver"></div>
+        <div class="photo-slot"><img src="images/ajax.jpeg" alt="Driver"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>THE STRATEGIST</h3>
+      <div class="paste">
+
+Every move has a purpose. The Drive Strategist analyses the match, plans game strategies and guides the driver with smart decisions to maximise performance and stay one step ahead. ♟️</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/drivestartegist.jpeg" alt="Drive Strategist"></div>
+        <div class="photo-slot"><img src="images/drivestrategist2.jpeg" alt="Drive Strategist"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>THE HUMAN PLAYER</h3>
+      <div class="paste">
+
+Quick thinking. Sharp reflexes. Team coordination. The Human Player plays a crucial role in the match by handling game elements, timing every move carefully and supporting the robot's performance when it matters most.</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/photodump-4.jpeg" alt="Human Player"></div>
+        <div class="photo-slot"><img src="images/human2.jpeg" alt="Human Player"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>THE GAME PLAN</h3>
+      <div class="paste">
+
+We sit together, discuss different game situations, share ideas and figure out the best way to approach each match.</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/startegy1.jpeg" alt="Strategy Discussion"></div>
+        <div class="photo-slot"><img src="images/strtegy2.jpeg" alt="Strategy Discussion"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDING & ENGINEERING -->
+<section id="engineering">
+  <div class="eyebrow">IDEAS BECOME MACHINES</div>
+  <h2 class="section-title">BUILDING <span class="accent">&</span> ENGINEERING.</h2>
+  <div class="paste">
+
+From designing and building AJAX to coding, wiring and testing, this is where we bring our ideas to life through hands-on work, teamwork and a lot of trial and error. 🔧</div>
+  <div class="photo-wall">
+    <div class="photo-slot tall"><img src="images/ajax-1.jpeg" alt="AJAX Front"></div>
+    <div class="photo-slot"><img src="images/ajax-2.jpeg" alt="AJAX Side"></div>
+    <div class="photo-slot"><img src="images/ajax-3.jpeg" alt="AJAX Details"></div>
+    <div class="photo-slot"><img src="images/ajax.jpeg" alt="Coding"></div>
+    <div class="photo-slot wide"><img src="images/building5.jpeg" alt="Building AJAX"></div>
+    <div class="photo-slot"><img src="images/building2.jpeg" alt="Mechanical Work"></div>
+    <div class="photo-slot"><img src="images/building6.jpeg" alt="Wiring"></div>
+    <div class="photo-slot"><img src="images/building4.jpeg" alt="Robot Testing"></div>
+    <div class="photo-slot"><img src="images/building3.jpeg" alt="AJAX In Action"></div>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section id="social">
+  <div class="eyebrow">THE INTERNET KNOWS WE EXIST</div>
+  <h2 class="section-title">SOCIAL <span class="accent">MEDIA.</span></h2>
+  <div class="paste">
+
+Our Instagram and YouTube are where we share everything happening behind the scenes at RoboNAARA. Aaradhya manages the posts and editing across both platforms, making sure our journey is captured and presented. Nivedita also manages our YouTube channel, helping bring our videos and experiences to everyone watching.</div>
+  <div class="cards">
+    <div class="card">
+      <h3>INSTAGRAM ✦</h3>
+      <div class="paste">https://www.instagram.com/robonaara</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/inst1.jpeg" alt="Instagram"></div>
+        <div class="photo-slot"><img src="images/inst2.jpeg" alt="Instagram"></div>
+        <div class="photo-slot"><img src="images/inst3.jpeg" alt="Instagram Post"></div>
+        <div class="photo-slot"><img src="images/inst4.jpeg" alt="Instagram Post"></div>
+      </div>
+      <div class="paste">https://www.instagram.com/robonaara/</div>
+    </div>
+    <div class="card">
+      <h3>YOUTUBE ▶</h3>
+      <div class="paste">https://www.youtube.com/@RoboNAARA</div>
+      <div class="photo-wall">
+        <div class="photo-slot"><img src="images/yt1.jpeg" alt="YouTube Screenshot"></div>
+        <div class="photo-slot"><img src="images/yt2.jpeg" alt="YouTube Video"></div>
+        <div class="photo-slot"><img src="images/yt3.jpeg" alt="YouTube Video"></div>
+        <div class="photo-slot"><img src="images/yt4.jpeg" alt="YouTube Thumbnail"></div>
+      </div>
+      <div class="paste">https://www.youtube.com/@RoboNAARA</div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+<section id="innovation">
+  <div class="innovation">
+    <div class="eyebrow">THE BIG IDEA</div>
+    <h2>NARA <span>X.</span></h2>
+    <div class="paste" style="margin:25px 0">
+     
+
+NARA X is our innovation project focused on tackling the problem of end-of-life tyre waste. We’re exploring how pyrolysis can help recover useful resources from discarded tyres and how robotics can make the process smarter and more efficient. Our goal is simple: turn waste into something valuable. 🌱
+    </div>
+    <div class="photo-wall">
+      <div class="photo-slot tall"><img src="images/out1.jpeg" alt="NARA X"></div>
+      <div class="photo-slot"><img src="images/week-4.jpeg" alt="Tyre Waste"></div>
+      <div class="photo-slot"><img src="images/nx4.jpeg" alt="Pyrolysis Chamber"></div>
+      <div class="photo-slot"><img src="images/naarax-5.jpeg" alt="Company Visit"></div>
+      <div class="photo-slot"><img src="images/nx1.jpeg" alt="Team Company Visit"></div>
+      <div class="photo-slot"><img src="images/nx2.jpeg" alt="Material Recovery"></div>
+      <div class="photo-slot"><img src="images/nx3.jpeg" alt="NARA X Prototype"></div>
+      <div class="photo-slot"><img src="images/nx6.jpeg" alt="Robotics Integration"></div>
+      <div class="photo-slot"><img src="images/naarax-4.jpeg" alt="NARA X Team"></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>THE PROBLEM</h3>
+        <div class="paste">The lack of proper safety measures in tyre-waste processing puts workers at risk, making human safety one of the key problems NARA X aims to address.</div>
+        <div class="photo-slot wide"><img src="images/prob.jpeg" alt="NARA X Problem"></div>
+      </div>
+      <div class="card">
+        <h3>THE PROCESS</h3>
+        <div class="paste">
+
+We collect and sort discarded tyres, process them through pyrolysis, and explore how the resulting materials can be separated and recovered for further use.</div>
+        <div class="photo-slot wide"><img src="images/chamber.jpeg" alt="NARA X Process"></div>
+      </div>
+      <div class="card">
+        <h3>THE TECHNOLOGY</h3>
+        <div class="paste">
+
+Our project combines pyrolysis technology with robotics to process discarded tyres, recover useful materials and explore safer, more efficient ways of handling tyre waste.</div>
+        <div class="photo-slot wide"><img src="images/nx6.jpeg" alt="NARA X Technology"></div>
+      </div>
+      <div class="card">
+        <h3>THE FUTURE</h3>
+        <div class="paste">
+
+We aim to make NARA X more efficient and practical by improving its technology, making the process safer for workers and exploring ways to recover more value from discarded tyres. Our vision is to turn it into a solution that can make a real difference in waste management.</div>
+        <div class="photo-slot wide"><img src="images/future.jpeg" alt="NARA X Future"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONALS -->
+<section id="learning">
+  <div class="eyebrow">THE NEXT CHAPTER</div>
+  <h2 class="section-title">AFTER <span class="accent">REGIONALS.</span></h2>
+  <div class="paste">We realised that our existing strategy needed a major change to keep up with the competition.\
+We needed to work harder on improving NARA X and making our innovation project stronger.\
+We also understood the importance of better marketing, stronger social media presence and reaching more people with our work.</div>
+  <div class="learning-grid">
+    <div class="learning-card">
+      <h3>01 / WHAT WE LEARNT</h3>
+      <div class="paste">
+
+We learnt that a good team needs more than just a good robot — it needs planning, teamwork and the ability to adapt.\
+We understood that innovation is a continuous process, and there is always room to improve our ideas.\
+Most importantly, we learnt to present our work better, connect with people and make every experience count.</div>
+    </div>
+    <div class="learning-card">
+      <h3>02 / WHAT WE CHANGED</h3>
+      <div class="paste">
+
+We changed our approach towards the game and worked on making our strategies smarter.\
+We modified NARA X and added more features to make our innovation project better.\
+We also started creating more fun, informative and personal content to show people the real journey of RoboNAARA.</div>
+    </div>
+    <div class="learning-card">
+      <h3>03 / HOW WE IMPROVED</h3>
+      <div class="paste">
+
+We kept practising, testing different approaches and learning from our mistakes.\
+With every practice session, we worked on improving our gameplay, making AJAX better and strengthening our teamwork.\
+We didn't get everything right at once, but constant practice helped us become more confident and prepared.</div>
+    </div>
+  </div>
+  <div class="photo-wall">
+    <div class="photo-slot"><img src="images/growth1.jpeg" alt="Regionals"></div>
+    <div class="photo-slot"><img src="images/growth2.jpeg" alt="Feedback Discussion"></div>
+    <div class="photo-slot"><img src="images/growth3.jpeg" alt="Robot Improvements"></div>
+    <div class="photo-slot"><img src="images/growth4.jpeg" alt="Practice Session"></div>
+    <div class="photo-slot"><img src="images/growth5.jpeg" alt="Team Preparation"></div>
+    <div class="photo-slot"><img src="images/growth6.jpeg" alt="Nationals Preparation"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="eyebrow">A LITTLE PERSONALITY CHECK</div>
+  <h2 class="section-title">WHICH MEMBER <span class="accent">ARE YOU?</span></h2>
+  <div class="paste">
+
+Ever wondered which RoboNAARA member matches your personality? Take the quiz, find your team twin and discover which of the seven minds you are!</div>
+
+  <div class="quiz-wrap" style="margin-top:30px">
+    <div id="quiz-content">
+      <div class="question-count" id="question-count">QUESTION 01 / 10</div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <h3 class="question" id="question-text"></h3>
+      <div class="answers" id="answers"></div>
+      <div class="quiz-controls">
+        <button class="answer" id="back-btn" onclick="previousQuestion()" disabled>← BACK</button>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">NEXT →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="eyebrow">YOUR TEAM MATCH</div>
+      <h3 id="result-name"></h3>
+      <p id="result-description"></p>
+      <br><br>
+      <button class="next-btn" onclick="restartQuiz()">TRY AGAIN ↻</button>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO DUMP -->
+<section id="gallery">
+  <div class="eyebrow">THE CAMERA ROLL WAS CRAZY</div>
+  <h2 class="section-title">THE PHOTO <span class="accent">DUMP.</span></h2>
+  <div class="paste">
+
+The candid moments, random chaos, endless laughs and memories that made our RoboNAARA journey just as special as the competition! 📸✨</div>
+  <div class="dump-grid">
+    <div class="photo-slot"><img src="images/pd1.jpeg" alt="Photo dump 1"></div>
+    <div class="photo-slot"><img src="images/pd10.jpeg" alt="Photo dump 2"></div>
+    <div class="photo-slot"><img src="images/pd2.jpeg" alt="Photo dump 3"></div>
+    <div class="photo-slot"><img src="images/pd3.jpeg" alt="Photo dump 4"></div>
+    <div class="photo-slot"><img src="images/pd4.jpeg" alt="Photo dump 5"></div>
+    <div class="photo-slot"><img src="images/pd5.jpeg" alt="Photo dump 6"></div>
+    <div class="photo-slot"><img src="images/pd6.jpeg" alt="Photo dump 7"></div>
+    <div class="photo-slot"><img src="images/pd7.jpeg" alt="Photo dump 8"></div>
+    <div class="photo-slot"><img src="images/pd8.jpeg" alt="Photo dump 9"></div>
+    <div class="photo-slot"><img src="images/pd9.jpeg" alt="Photo dump 10"></div>
+    <div class="photo-slot"><img src="images/pd11.jpeg" alt="Photo dump 11"></div>
+    <div class="photo-slot"><img src="images/pd12.jpeg" alt="Photo dump 12"></div>
+    <div class="photo-slot"><img src="images/pd13.jpeg" alt="Photo dump 13"></div>
+    <div class="photo-slot"><img src="images/pd14.jpeg" alt="Photo dump 14"></div>
+    <div class="photo-slot"><img src="images/pd15.jpeg" alt="Photo dump 15"></div>
+    <div class="photo-slot"><img src="images/pd16.jpeg" alt="Photo dump 16"></div>
+    <div class="photo-slot"><img src="images/pd17.jpeg" alt="Photo dump 17"></div>
+    <div class="photo-slot"><img src="images/pd18.jpeg" alt="Photo dump 18"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="eyebrow">END OF THIS CHAPTER</div>
+  <h2>ROBO<span>NAARA</span> ✦</h2>
+  <div class="paste">PASTE TEXT HERE — CLOSING MESSAGE</div>
+
+  <!-- MUSIC PLAYER: CHANGE THE AUDIO FILENAME HERE -->
+  <div class="music-player">
+    <h3>OUR SOUNDTRACK ♫</h3>
+    <audio controls>
+      <source src="images/phonk.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+  </div>
+
+  <p>TEAM 158 · BUILT WITH CURIOSITY AND CHAOS.</p>
+</footer>
+
+<script>
+function enterSite() {
+  document.getElementById("intro").classList.add("hide");
+}
+
+/* QUIZ */
+
+const members = {
+  "Rudransh":"You're the curious problem-solver. You enjoy technical challenges and figuring things out.",
+  "Aaradhya":"You're the organiser and big-picture thinker. You bring people together and keep the team moving.",
+  "Nivedita":"You're the creative operator. You turn ideas into something real and keep things moving behind the scenes.",
+  "Arnav P":"You're the calm competitor. You think about timing, precision and making the right move.",
+  "Arnav B":"You're the builder and explorer. You enjoy understanding how things work and improving them.",
+  "Jayvardhan":"You're the hands-on maker. You like practical challenges and making sure the details work.",
+  "Ishita":"You're the creative communicator. You enjoy fresh ideas, connecting with people and giving projects personality."
+};
+
+const questions = [
+ {q:"A new challenge appears. What's your first instinct?",a:[
+ ["Organise everyone","Aaradhya"],["Explore the technology","Rudransh"],
+ ["Think creatively","Ishita"],["Plan a winning move","Arnav P"]]},
+ {q:"Pick your favourite task.",a:[
+ ["Building and fixing","Jayvardhan"],["Coding and experimenting","Arnav B"],
+ ["Designing and editing","Nivedita"],["Planning the team","Aaradhya"]]},
+ {q:"Something stops working. What now?",a:[
+ ["Test different solutions","Rudransh"],["Check the physical setup","Jayvardhan"],
+ ["Try a new approach","Arnav B"],["Keep everyone focused","Aaradhya"]]},
+ {q:"At a team event, where are you?",a:[
+ ["Talking to people","Ishita"],["Keeping things organised","Nivedita"],
+ ["Watching the match","Arnav P"],["Helping with setup","Jayvardhan"]]},
+ {q:"Choose a superpower.",a:[
+ ["Understand any machine","Rudransh"],["Make ideas happen","Nivedita"],
+ ["Always know the right move","Arnav P"],["Bring people together","Aaradhya"]]},
+ {q:"Which compliment would you love?",a:[
+ ["You have brilliant ideas","Ishita"],["You solve difficult problems","Arnav B"],
+ ["We can rely on you","Jayvardhan"],["You make the team work","Aaradhya"]]},
+ {q:"Pick a competition role.",a:[
+ ["Driver","Arnav P"],["Mechanic","Jayvardhan"],
+ ["Innovation lead","Nivedita"],["Coder","Rudransh"]]},
+ {q:"Your favourite part of a project?",a:[
+ ["The presentation","Ishita"],["The planning","Aaradhya"],
+ ["Technical experiments","Arnav B"],["Seeing the machine work","Jayvardhan"]]},
+ {q:"A deadline is approaching. You...",a:[
+ ["Make a plan","Aaradhya"],["Focus on the build","Jayvardhan"],
+ ["Prepare the content","Nivedita"],["Focus on execution","Arnav P"]]},
+ {q:"What would you bring to a team?",a:[
+ ["Technical curiosity","Rudransh"],["Coding and new ideas","Arnav B"],
+ ["Creativity and communication","Ishita"],["Leadership and organisation","Aaradhya"]]}
+];
+
+let current=0;
+let selected=Array(10).fill(null);
+
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("question-count").textContent=
+ `QUESTION ${String(current+1).padStart(2,"0")} / 10`;
+ document.getElementById("question-text").textContent=q.q;
+ document.getElementById("progress-fill").style.width=`${current*10}%`;
+ document.getElementById("back-btn").disabled=current===0;
+ document.getElementById("next-btn").textContent=current===9?"SEE MY MATCH ↗":"NEXT →";
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ q.a.forEach(([label,person])=>{
+  const btn=document.createElement("button");
+  btn.className="answer"+(selected[current]===person?" selected":"");
+  btn.textContent=label;
+  btn.onclick=()=>{selected[current]=person;renderQuestion()};
+  box.appendChild(btn);
+ });
+}
+function nextQuestion(){
+ if(!selected[current]){alert("Pick an answer first!");return;}
+ if(current<9){current++;renderQuestion();return;}
+ const scores={};
+ Object.keys(members).forEach(x=>scores[x]=0);
+ selected.forEach(x=>scores[x]++);
+ const high=Math.max(...Object.values(scores));
+ const winners=Object.keys(scores).filter(x=>scores[x]===high);
+ const winner=winners[Math.floor(Math.random()*winners.length)];
+ document.getElementById("quiz-content").style.display="none";
+ document.getElementById("quiz-result").style.display="block";
+ document.getElementById("result-name").textContent=winner;
+ document.getElementById("result-description").textContent=members[winner];
+ document.getElementById("progress-fill").style.width="100%";
+}
+function previousQuestion(){
+ if(current>0){current--;renderQuestion();}
+}
+function restartQuiz(){
+ current=0;selected=Array(10).fill(null);
+ document.getElementById("quiz-content").style.display="block";
+ document.getElementById("quiz-result").style.display="none";
+ renderQuestion();
+}
+renderQuestion();
+</script>
+</body>
+</html>
